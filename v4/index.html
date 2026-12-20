@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو الوردة</title>
+<meta name="claude:search" content="منيو الوردة الالكتروني بنمط مقهى فاتح: اسم الأكلة بسطرين عريضين، صحن كبير بالنص يدور ويطلع الصحن الجاي لما تسحب، قائمة الأكلات على الجنب بصورها وأسعارها، ونافذة طلب بالنص. Light café-style swipe menu with spinning plate and side list.">
+<style>
+@font-face{font-family:Warda;src:url(../fonts/shamel-book.woff2) format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:Warda;src:url(../fonts/shamel-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
+:root{
+  --yellow:#f9b00f; --gold:#e39a00; --navy:#293983; --blue:#3d6bbd;
+  --cream:#fbf6ec; --card:#fff; --line:#eadfca; --mute:#7c7a8f;
+  --font:"Warda",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.55 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px)}
+header .logo{height:30px;display:block}
+header nav{display:flex;gap:28px;font-size:15px}
+header nav a{color:inherit;text-decoration:none;opacity:.7;padding-bottom:4px}
+header nav a.on{opacity:1;border-bottom:2px solid var(--yellow)}
+.cartbtn{justify-self:end;border:1.5px solid var(--navy);background:transparent;border-radius:999px;height:42px;padding:0 16px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:15px}
+.cartbtn b{background:var(--yellow);color:var(--navy);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+@media(max-width:760px){header{grid-template-columns:1fr auto}header nav{display:none}}
+
+/* ===== الواجهة ===== */
+main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(16px,3vw,40px);align-items:center;padding:10px clamp(16px,4vw,48px) 40px;min-height:calc(100svh - 82px);overflow:hidden}
+.info h1{font-size:clamp(48px,6.4vw,96px);line-height:.92;margin:0 0 18px;font-weight:900;letter-spacing:-.01em}
+.info h1 span{display:block}
+.info h1 .w2{color:var(--gold)}
+.info h1.swap span{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.info h1.swap .w2{animation-delay:.07s}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.en{color:var(--mute);margin:0 0 6px;font-size:15px}
+.desc{color:var(--mute);margin:0 0 22px;max-width:34ch;font-size:15px}
+.buy{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.price{font-size:clamp(34px,3.4vw,46px);font-weight:900;line-height:1}
+.price small{font-size:.45em}
+.add{background:var(--yellow);color:var(--navy);border:0;border-radius:999px;height:48px;padding:0 24px;font-weight:900;font-size:16px;box-shadow:0 8px 18px rgba(227,154,0,.3)}
+.add:hover{background:var(--gold)}
+
+.plate{position:relative;display:grid;place-items:center;touch-action:pan-y;user-select:none;cursor:grab}
+.plate.drag{cursor:grabbing}
+.dish{width:min(100%,560px);aspect-ratio:1;position:relative}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(80,50,10,.28));-webkit-user-drag:none;pointer-events:none}
+.dish img.out{animation:spinOut .55s cubic-bezier(.5,0,.8,.4) forwards}
+.dish img.in{animation:spinIn .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spinOut{to{transform:translateX(var(--dx)) rotate(var(--r)) scale(.7);opacity:0}}
+@keyframes spinIn{from{transform:translateX(calc(var(--dx) * -1)) rotate(calc(var(--r) * -1)) scale(.7);opacity:0}}
+.strokes{position:absolute;top:2%;inset-inline-start:8%;width:56px;height:56px;pointer-events:none}
+.pager{display:flex;align-items:center;gap:14px;margin-top:8px}
+.pager button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.pager button:hover{border-color:var(--navy)}
+.pager span{font-weight:700;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+.upnext{position:absolute;bottom:14px;left:50%;translate:-50% 0;font-size:13px;letter-spacing:.02em;color:var(--mute);white-space:nowrap}
+.upnext b{color:var(--navy)}
+
+.list{display:flex;flex-direction:column;gap:6px;max-height:min(70vh,620px);overflow:auto;padding:4px;scrollbar-width:thin}
+.list button{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:16px;padding:8px;text-align:start;transition:background .2s}
+.list button:hover{background:rgba(249,176,15,.12)}
+.list button[aria-current=true]{background:var(--card);box-shadow:0 6px 16px rgba(80,50,10,.08)}
+.list img{width:48px;height:48px;object-fit:contain;flex:none;transition:transform .4s}
+.list button[aria-current=true] img{transform:rotate(25deg) scale(1.08)}
+.list b{display:block;font-size:15px;line-height:1.3}
+.list small{color:var(--gold);font-weight:700;font-size:13px}
+
+.peek{position:absolute;bottom:-90px;width:220px;aspect-ratio:1;border:0;background:none;padding:0;opacity:.95;transition:transform .4s}
+.peek img{width:100%;height:100%;object-fit:contain}
+.peek:hover{transform:translateY(-12px)}
+.peek.a{left:-60px}.peek.b{right:-60px}
+
+@media(max-width:980px){
+  main{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:70px;gap:8px}
+  .info{order:2;text-align:center}
+  .info h1{font-size:clamp(44px,13vw,80px)}
+  .desc,.en{margin-inline:auto}
+  .buy{justify-content:center}
+  .plate{order:1}
+  .dish{width:min(86vw,440px)}
+  .list{order:3;flex-direction:row;max-height:none;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+  .list button{flex:none;scroll-snap-align:start;background:var(--card);border:1px solid var(--line)}
+  .peek{display:none}
+  .upnext{bottom:28px}
+}
+
+/* ===== نافذة الطلب ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(41,57,131,.35);backdrop-filter:blur(3px)}
+.modal.open{display:grid}
+.box{background:#fff;width:min(440px,100%);max-height:86vh;overflow:auto;border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.25);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.box .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.box h2{margin:0;font-size:26px;font-weight:900}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--cream);font-size:18px}
+.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.line img{width:46px;height:46px;object-fit:contain}
+.line div{flex:1}.line small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--cream);font-size:16px}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:16px 0}
+.empty{color:var(--mute);text-align:center;padding:24px 0}
+.box .add{width:100%}
+.more{display:block;margin:12px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,48px);display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer img{height:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="../img/logo.png" alt="الوردة" width="156" height="30">
+  <nav><a href="#" class="on">المقبلات</a><a href="#visit">زورونا</a></nav>
+  <button class="cartbtn" id="cartBtn" type="button">طلبك <b id="cartCount">0</b></button>
+</header>
+
+<main>
+  <div class="info" aria-live="polite">
+    <h1 id="title"><span class="w1"></span><span class="w2"></span></h1>
+    <p class="en" id="en"></p>
+    <p class="desc">طازج يومياً من مطبخ الوردة.</p>
+    <div class="buy"><div class="price" id="price"></div><button class="add" id="add" type="button">أضف للطلب</button></div>
+  </div>
+
+  <div class="plate" id="plate">
+    <svg class="strokes" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 30 L22 34 M14 14 L26 26 M30 6 L32 22" stroke="#f9b00f" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="dish" id="dish"></div>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="الأكلة السابقة">→</button>
+      <span id="count"></span>
+      <button type="button" id="next" aria-label="الأكلة الجاية">←</button>
+    </div>
+  </div>
+
+  <div class="list" id="list" aria-label="المقبلات"></div>
+
+  <button class="peek a" id="peekA" type="button" aria-label="الأكلة الجاية"><img alt=""></button>
+  <button class="peek b" id="peekB" type="button" aria-label="الأكلة السابقة"><img alt=""></button>
+  <div class="upnext" id="upnext"></div>
+</main>
+
+<footer id="visit"><img src="../img/logo.png" alt="الوردة" width="125" height="24"><span>العنوان وأوقات الدوام ورقم التلفون تنضاف هنا</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="top"><h2 id="mTitle">طلبك</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+    <div id="lines"></div>
+    <div class="total"><span>المجموع</span><span id="total"></span></div>
+    <button class="add" type="button" id="send">إرسال الطلب</button>
+    <button class="more" type="button" data-close>كمّل اختيار</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const ITEMS=[
+  ['حمص بطحينة','Hummus with Tahini',3000,'hummus-tahini'],
+  ['حمص بغداد','Baghdadi Hummus',3000,'hummus-baghdadi'],
+  ['حمص بيروتي','Beiruti Hummus',3000,'hummus-beiruti'],
+  ['حمص باللحم','Hummus with Meat',5000,'hummus-meat'],
+  ['متبل باذنجان','Eggplant Mutabbal',3000,'mutabbal'],
+  ['بابا غنوج خضار','Baba Ghanoush with Vegetables',3000,'baba-ghanoush'],
+  ['محمرة جوز','Muhammara with Walnuts',3000,'muhammara'],
+  ['سلطة رمانية','Pomegranate Salad',3000,'pomegranate-salad'],
+  ['لبن مع خيار','Yogurt with Cucumber',3000,'yogurt-cucumber'],
+  ['سلطة روسية','Russian Salad',3000,'russian-salad'],
+  ['كولسلو','Coleslaw',3000,'coleslaw'],
+  ['ورق عنب بالزيت','Stuffed Vine Leaves in Olive Oil',4000,'vine-leaves'],
+  ['لسان مع الصلصة','Tongue with Sauce',5000,'tongue'],
+  ['مخ مع صلصة','Brain with Sauce',5000,'brain'],
+  ['كبدة دبس الرمان','Liver with Pomegranate Molasses',5000,'liver'],
+  ['كبة مشوية','Grilled Kibbeh',5000,'grilled-kibbeh']
+].map(([n,en,p,img])=>({n,en,p,img}));
+const $=id=>document.getElementById(id);
+const src=it=>'../img/'+it.img+'.webp';
+const fmt=v=>v.toLocaleString('en-US')+' د.ع';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=ITEMS.length,mod=i=>((i%L)+L)%L;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,cart=[];
+
+/* الاسم بسطرين: الكلمة الأولى كحلي، والباقي أصفر */
+function split(n){const w=n.split(' ');return w.length>1?[w[0],w.slice(1).join(' ')]:[n,'']}
+
+$('list').innerHTML=ITEMS.map((it,i)=>`<button type="button" data-i="${i}"><img src="${src(it)}" alt="" loading="lazy"><div><b>${esc(it.n)}</b><small>${fmt(it.p)}</small></div></button>`).join('');
+
+function show(i,dir){
+  const prev=cur;cur=mod(i);const it=ITEMS[cur];dir=dir||(cur>prev?1:-1);
+  const dish=$('dish');
+  dish.style.setProperty('--dx',(dir>0?-70:70)+'%');dish.style.setProperty('--r',(dir>0?-160:160)+'deg');
+  const old=dish.querySelector('img:not(.out)');
+  if(old&&!still){old.classList.add('out');setTimeout(()=>old.remove(),560)}else if(old)old.remove();
+  const img=new Image();img.src=src(it);img.alt=it.n;img.draggable=false;if(!still&&old)img.className='in';dish.append(img);
+  const [a,b]=split(it.n),h=$('title');
+  h.querySelector('.w1').textContent=a;h.querySelector('.w2').textContent=b;
+  h.classList.remove('swap');void h.offsetWidth;h.classList.add('swap');
+  $('en').textContent=it.en;
+  $('price').innerHTML=it.p.toLocaleString('en-US')+' <small>د.ع</small>';
+  $('count').textContent=`${cur+1} / ${L}`;
+  $('upnext').innerHTML=`الجاي: <b>${esc(ITEMS[mod(cur+1)].n)}</b>`;
+  $('peekA').querySelector('img').src=src(ITEMS[mod(cur+1)]);
+  $('peekB').querySelector('img').src=src(ITEMS[mod(cur-1)]);
+  document.querySelectorAll('#list button').forEach(b=>{const on=+b.dataset.i===cur;b.setAttribute('aria-current',on);if(on){const l=$('list'),lr=l.getBoundingClientRect(),br=b.getBoundingClientRect();l.scrollBy({left:br.left-lr.left-(lr.width-br.width)/2,top:br.top-lr.top-(lr.height-br.height)/2,behavior:still?'auto':'smooth'})}});
+}
+$('next').addEventListener('click',()=>show(cur+1,1));
+$('prev').addEventListener('click',()=>show(cur-1,-1));
+$('peekA').addEventListener('click',()=>show(cur+1,1));
+$('peekB').addEventListener('click',()=>show(cur-1,-1));
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+addEventListener('keydown',e=>{if($('modal').classList.contains('open'))return;if(e.key==='ArrowLeft')show(cur+1,1);if(e.key==='ArrowRight')show(cur-1,-1)});
+
+/* اسحب الصحن */
+{const p=$('plate');let x0=null;
+ p.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;p.classList.add('drag')});
+ addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;p.classList.remove('drag');if(Math.abs(dx)>40)show(cur+(dx<0?1:-1),dx<0?1:-1)});}
+
+/* الطلب */
+function add(i){const f=cart.find(x=>x.i===i);if(f)f.q++;else cart.push({i,q:1});render();toast('انضاف '+ITEMS[i].n);open()}
+function render(){
+  $('cartCount').textContent=cart.reduce((s,x)=>s+x.q,0);
+  $('lines').innerHTML=cart.length?cart.map((x,k)=>{const it=ITEMS[x.i];return `<div class="line"><img src="${src(it)}" alt=""><div><b>${esc(it.n)}</b><small>${fmt(it.p)}</small></div><div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="نقّص">−</button><span>${x.q}</span><button type="button" data-k="${k}" data-d="1" aria-label="زيد">+</button></div></div>`}).join(''):'<p class="empty">بعد ما ضفت شي</p>';
+  $('total').textContent=fmt(cart.reduce((s,x)=>s+ITEMS[x.i].p*x.q,0));
+}
+let last=null;
+function open(){last=document.activeElement;$('modal').classList.add('open');$('modal').querySelector('.x').focus()}
+function close(){$('modal').classList.remove('open');last?.focus?.()}
+$('add').addEventListener('click',()=>add(cur));
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);render()});
+$('cartBtn').addEventListener('click',()=>{render();open()});
+$('send').addEventListener('click',()=>toast(cart.length?'طريقة إرسال الطلب نحددها بعدين':'السلة فارغة'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),1600)}
+
+show(0,1);render();
+}
+</script>
+</body>
+</html>
