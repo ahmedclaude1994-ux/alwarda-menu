@@ -128,7 +128,6 @@ footer img{height:26px}
   </header>
 
   <div class="stage" id="stage">
-    <div class="giant" id="giant" aria-hidden="true"></div>
     <div class="orbit" aria-hidden="true"></div>
     <button class="side l" id="sideL" type="button" aria-label="الأكلة الجاية"><img alt=""></button>
     <button class="side r" id="sideR" type="button" aria-label="الأكلة السابقة"><img alt=""></button>
@@ -198,7 +197,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,cart=[];
 
 /* الاسم العملاق ينصغر حتى يدخل بعرض الشاشة */
-function fit(){const g=$('giant');g.style.fontSize='';const t=g.firstChild;if(!t)return;const max=parseFloat(getComputedStyle(g).fontSize),w=g.clientWidth*.96,tw=t.getBoundingClientRect().width;if(tw)g.style.fontSize=Math.min(max,max*w/tw)+'px'}
+function fit(){if(!$('giant'))return;const g=$('giant');g.style.fontSize='';const t=g.firstChild;if(!t)return;const max=parseFloat(getComputedStyle(g).fontSize),w=g.clientWidth*.96,tw=t.getBoundingClientRect().width;if(tw)g.style.fontSize=Math.min(max,max*w/tw)+'px'}
 
 /* المكونات الطايرة: مقاطع مكبرة من صورة نفس الأكلة */
 function bits(it){
@@ -214,8 +213,6 @@ function bits(it){
 function show(i,fromBelt){
   cur=mod(i);const it=ITEMS[cur];
   document.documentElement.style.setProperty('--glow',it.c);
-  const g=$('giant');g.classList.add('out');
-  setTimeout(()=>{g.innerHTML='';const sp=document.createElement('span');sp.textContent=it.n;g.append(sp);fit();g.classList.remove('out')},still?0:250);
   const h=$('heroImg');h.src=src(it);h.alt=it.n;
   if(!still){$('hero').classList.remove('enter');void $('hero').offsetWidth;$('hero').classList.add('enter')}
   $('sideL').querySelector('img').src=src(ITEMS[mod(cur+1)]);
@@ -274,7 +271,7 @@ let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show
 addEventListener('load',()=>{measure();show(0,true);centerPlate()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{measure();fit()},150)});
 measure();show(0,true);renderCart();requestAnimationFrame(tick);
-document.fonts?.ready.then(fit);
+
 }
 </script>
 </body>
