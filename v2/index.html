@@ -133,7 +133,6 @@ footer img{height:26px}
     <button class="side l" id="sideL" type="button" aria-label="الأكلة الجاية"><img alt=""></button>
     <button class="side r" id="sideR" type="button" aria-label="الأكلة السابقة"><img alt=""></button>
     <div class="hero" id="hero"><div class="disc"></div><img id="heroImg" alt=""></div>
-    <div id="bits"></div>
 
     <div class="copy" aria-live="polite">
       <span class="tag">المقبلات · طازج يومياً</span>
@@ -225,7 +224,6 @@ function show(i,fromBelt){
   $('price').innerHTML=it.p.toLocaleString('en-US')+' <small>د.ع</small>';
   $('count').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${N}`;
   document.querySelectorAll('.plate').forEach(p=>p.classList.toggle('on',+p.dataset.i===cur));
-  bits(it);
   if(!fromBelt)centerPlate();
 }
 
@@ -274,7 +272,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('cSheet').classList.remove(
 let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),1600)}
 
 addEventListener('load',()=>{measure();show(0,true);centerPlate()});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{measure();fit();bits(ITEMS[cur])},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{measure();fit()},150)});
 measure();show(0,true);renderCart();requestAnimationFrame(tick);
 document.fonts?.ready.then(fit);
 }
