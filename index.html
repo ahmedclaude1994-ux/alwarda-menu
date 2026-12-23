@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو الوردة</title>
-<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. مقبلات وساندويش وغربي وشرقي ومشويات. Digital restaurant menu with a rotating table carousel.">
+<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. مقبلات وسلطات وساندويش وغربي وشرقي ومشويات. Digital restaurant menu with a rotating table carousel.">
 <style>
 @font-face{font-family:Warda;src:url(fonts/shamel-book.woff2) format('woff2');font-weight:100 500;font-display:swap}
 @font-face{font-family:Warda;src:url(fonts/shamel-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
@@ -199,7 +199,28 @@ const CATS=[
   {n:'كبدة دبس الرمان',en:'Liver with Pomegranate Molasses',p:5000,img:'liver'},
   {n:'كبة مشوية',en:'Grilled Kibbeh',p:5000,img:'grilled-kibbeh'}
  ]},
- {id:'salads',name:'السلطات',items:[]},
+ {id:'salads',name:'السلطات',items:[
+  {n:'تبولة',en:'Tabbouleh',p:4500,img:'tabbouleh'},
+  {n:'تبولة كينوا',en:'Quinoa Tabbouleh',p:6500,img:'quinoa-tabbouleh'},
+  {n:'فتوش',en:'Fattoush',p:5000,img:'fattoush'},
+  {n:'فتوش ناعم',en:'Fine Fattoush',p:5000,img:'fine-fattoush'},
+  {n:'سلطة فتوش بالباذنجان',en:'Fattoush with Eggplant',p:4500,img:'fattoush-eggplant'},
+  {n:'سلطة باذنجانية',en:'Eggplant Salad',p:3000,img:'eggplant-salad'},
+  {n:'سلطة شيفر',en:'Chef’s Salad',p:7000,img:'chef-salad'},
+  {n:'سلطة يونانية بجبنة الفيتا',en:'Greek Salad with Feta Cheese',p:6500,img:'greek-salad'},
+  {n:'سلطة روكا مع بارميزان',en:'Arugula Salad with Parmesan',p:4500,img:'arugula-parmesan'},
+  {n:'سلطة شوندر بجبنة الفيتا',en:'Beetroot Salad with Feta Cheese',p:6000,img:'beetroot-feta'},
+  {n:'سلطة شوندر',en:'Beetroot Salad',p:3000,img:'beetroot-salad'},
+  {n:'سيزر سلط',en:'Caesar Salad',p:6500,img:'caesar-salad'},
+  {n:'سيزر الوردة',en:'Al Warda Caesar',p:6500,img:'warda-caesar'},
+  {n:'سلطة كينوا',en:'Quinoa Salad',p:6500,img:'quinoa-salad'},
+  {n:'سلطة شاورما',en:'Shawarma Salad',p:7000,img:'shawarma-salad'},
+  {n:'بروتين سلط',en:'Protein Salad',p:7000,img:'protein-salad'},
+  {n:'سلطة دجاج بالخضار',en:'Chicken Salad with Vegetables',p:6500,img:'chicken-vegetable-salad'},
+  {n:'سلطة كراب',en:'Crab Salad',p:7000,img:'crab-salad'},
+  {n:'باربكيو رانش',en:'BBQ Ranch Salad',p:6500,img:'bbq-ranch-salad'},
+  {n:'سلطة الشتاء',p:6000,img:'winter-salad'}
+ ]},
  {id:'sandwiches',name:'الساندويش',items:[
   {n:'روست بيف',en:'Roast Beef',p:6000,img:'roast-beef'},
   {n:'ستيك لحم ساندوتش',en:'Steak Sandwich',p:7000,img:'steak-sandwich'},
