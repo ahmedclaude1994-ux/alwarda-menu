@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو الوردة</title>
-<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. نسخة أولى بأكلات تجريبية وألوان مؤقتة. Digital restaurant menu with a rotating table carousel.">
+<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. مقبلات وساندويش وغربي وشرقي ومشويات. Digital restaurant menu with a rotating table carousel.">
 <style>
 @font-face{font-family:Warda;src:url(fonts/shamel-book.woff2) format('woff2');font-weight:100 500;font-display:swap}
 @font-face{font-family:Warda;src:url(fonts/shamel-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
@@ -46,7 +46,7 @@ nav a:hover{color:#fff}
 .info{padding-block:24px}
 .count{color:var(--mute);font-size:15px;letter-spacing:.05em}
 .count b{color:var(--ink);font-size:20px}
-.info h1{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:6px 0 8px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info h1{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:6px 0 8px;font-weight:900;text-wrap:balance}
 .info .price{color:var(--yellow);font-size:clamp(40px,5vw,56px);font-weight:900;line-height:1}
 .info .price small{font-size:.45em}
 .fresh{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
@@ -99,7 +99,7 @@ section.full h2::after{content:'';display:block;width:56px;height:16px;margin-to
 .item b{display:block;font-size:17px}
 .item small{color:var(--mute);display:block;font-size:13px;line-height:1.4}
 .item:hover{border-color:var(--yellow)}
-.item em{font-style:normal;font-weight:900;color:var(--navy);margin-inline-start:auto;white-space:nowrap}
+.item em{flex:none;font-style:normal;font-weight:900;color:var(--navy);margin-inline-start:auto;white-space:nowrap}
 
 /* ===== الصفحات المنبثقة ===== */
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
@@ -110,7 +110,7 @@ section.full h2::after{content:'';display:block;width:56px;height:16px;margin-to
 .panel .top{display:flex;justify-content:space-between;align-items:center}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:20px}
 .big{width:220px;height:220px;margin:0 auto}
-.panel h2{margin:6px 0 4px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel h2{margin:6px 0 4px;font-size:24px;text-wrap:balance}
 .panel h4{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
 .seg div{border:1px solid var(--line);background:var(--bg2);border-radius:14px;min-height:52px;padding:6px;text-align:center}
@@ -154,7 +154,7 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{
 
   <section class="full wrap" id="menu">
     <h2>المنيو الكامل</h2>
-    <p class="note">كل المقبلات طازجة يومياً.</p>
+    <p class="note">كل الأكلات طازجة يومياً.</p>
     <div id="full"></div>
   </section>
 </main>
@@ -199,9 +199,83 @@ const CATS=[
   {n:'كبدة دبس الرمان',en:'Liver with Pomegranate Molasses',p:5000,img:'liver'},
   {n:'كبة مشوية',en:'Grilled Kibbeh',p:5000,img:'grilled-kibbeh'}
  ]},
- {id:'grills',name:'المشاوي',items:[]},
- {id:'oriental',name:'الشرقي',items:[]},
- {id:'western',name:'الغربي',items:[]}
+ {id:'salads',name:'السلطات',items:[]},
+ {id:'sandwiches',name:'الساندويش',items:[
+  {n:'روست بيف',en:'Roast Beef',p:6000,img:'roast-beef'},
+  {n:'ستيك لحم ساندوتش',en:'Steak Sandwich',p:7000,img:'steak-sandwich'},
+  {n:'لسان ساندويتش بارد',en:'Cold Tongue Sandwich',p:6000,img:'cold-tongue-sandwich'},
+  {n:'دجاج سيزر',en:'Chicken Caesar',p:6000,img:'chicken-caesar'},
+  {n:'ساندويتش حلوم مع طماطم',en:'Halloumi Sandwich with Tomato',p:6000,img:'halloumi-tomato'},
+  {n:'ساندوتش جبنة تركي',en:'Turkish Cheese Sandwich',p:6000,img:'turkish-cheese'},
+  {n:'ساندويتش سبايسي تشكن',en:'Spicy Chicken Sandwich',p:6000,img:'spicy-chicken'},
+  {n:'ديو ساندويتش دجاج بالليمون',en:'Duo Sandwich Lemon Chicken',p:6000,img:'duo-lemon-chicken'},
+  {n:'ديو ساندويتش سموكي براون',en:'Duo Sandwich Smoky Brown',p:6500,img:'duo-smoky-brown'},
+  {n:'كرواسون ساندويش',en:'Croissant Sandwich',p:7000,img:'croissant-sandwich'},
+  {n:'ساندويتش شاورما لحم',en:'Meat Shawarma Sandwich',p:6000,img:'meat-shawarma-sandwich'},
+  {n:'ساندويتش شاورما دجاج',en:'Chicken Shawarma Sandwich',p:5000,img:'chicken-shawarma-sandwich'},
+  {n:'شاورما لحم 1 كغم',en:'Beef Shawarma 1 kg',p:60000,img:'beef-shawarma-1kg'},
+  {n:'شاورما لحم نصف كغم',en:'Half a Kilogram of Beef Shawarma',p:30000,img:'beef-shawarma-half'},
+  {n:'شاورما لحم ربع كغم',en:'Quarter Kilogram Beef Shawarma',p:15000,img:'beef-shawarma-quarter'},
+  {n:'شاورما دجاج 1 كغم',en:'Chicken Shawarma 1 kg',p:50000,img:'chicken-shawarma-1kg'},
+  {n:'شاورما دجاج نصف كغم',en:'Half a Kilogram of Chicken Shawarma',p:26000,img:'chicken-shawarma-half'},
+  {n:'شاورما دجاج ربع كغم',en:'Quarter Kilogram Chicken Shawarma',p:13000,img:'chicken-shawarma-quarter'},
+  {n:'كلوب ساندويتش تونا',en:'Tuna Club Sandwich',p:3000,img:'club-tuna'},
+  {n:'كلوب ساندويتش دجاج ابيض',en:'Club Sandwich with White Chicken',p:3000,img:'club-white-chicken'},
+  {n:'كلوب ساندويتش دجاج اسمر',en:'Club Sandwich Brown Chicken',p:3000,img:'club-brown-chicken'},
+  {n:'وجبة صاج لحم',en:'Meal Meat Grill',p:8000,img:'saj-meat-meal'},
+  {n:'وجبة صاج دجاج',en:'Meal Chicken Grill',p:7500,img:'saj-chicken-meal'},
+  {n:'صاج لحم',en:'Meat Grill',p:6000,img:'saj-meat'},
+  {n:'صاج دجاج',p:5000,img:'saj-chicken'}
+ ]},
+ {id:'western',name:'الغربي',items:[
+  {n:'كاري دجاج',en:'Chicken Curry',p:12000,img:'chicken-curry'},
+  {n:'شرائح دجاج بالليمون',en:'Lemon Chicken Slices',p:12000,img:'lemon-chicken'},
+  {n:'صدر دجاج بالفطر',en:'Chicken Breast with Mushrooms',p:12000,img:'chicken-mushroom'},
+  {n:'بيف ستراغنوف',en:'Beef Stroganoff',p:18000,img:'beef-stroganoff'},
+  {n:'شرحات ستيك لحم مطفاية',en:'Grilled Steak Slices',p:18000,img:'steak-slices'},
+  {n:'معكرونة بشاميل',en:'Pasta Béchamel',p:8000,img:'pasta-bechamel'},
+  {n:'وجبة دجاج صحية',en:'Healthy Chicken Meal',p:8000,img:'healthy-chicken'}
+ ]},
+ {id:'oriental',name:'الشرقي',items:[
+  {n:'نفر قوزي',en:'Quzi Portion',p:16000,img:'quzi'},
+  {n:'ربع دجاجة على الرز',en:'Quarter Chicken on Rice',p:6000,img:'quarter-chicken-rice'},
+  {n:'الوردة مندي دجاج كاملة',p:25000,img:'mandi-whole'},
+  {n:'الوردة مندي نصف دجاجة',p:12500,img:'mandi-half'},
+  {n:'قدر دولمة',en:'Dolma Pot',p:10500,img:'dolma'},
+  {n:'مقلوبة دجاج',en:'Chicken Maqluba',p:11000,img:'maqluba'},
+  {n:'برياني لحم',en:'Meat Biryani',p:11000,img:'meat-biryani'},
+  {n:'برياني دجاج',en:'Chicken Biryani',p:9000,img:'chicken-biryani'},
+  {n:'نصف دجاجة على الرز',en:'Half Chicken on Rice',p:11000,img:'half-chicken-rice'},
+  {n:'دجاجة على الرز',en:'Whole Chicken on Rice',p:22000,img:'whole-chicken-rice'},
+  {n:'نصف دجاجة + نفر قوزي',en:'Half Chicken + Half Portion Quzi',p:27000,img:'half-chicken-quzi'},
+  {n:'قوزي الشام لحم',en:'Shami Quzi with Meat',p:13000,img:'shami-quzi-meat'},
+  {n:'قوزي الشام دجاج',en:'Shami Quzi with Chicken',p:11000,img:'shami-quzi-chicken'},
+  {n:'مقلوبة لحم',en:'Meat Maqluba',p:13000,img:'maqluba'},
+  {n:'كبة لبنية',en:'Kibbeh in Yogurt Sauce',p:10000,img:'kibbeh-yogurt'},
+  {n:'كفتة بالطماطم',en:'Kofta with Tomato',p:10000,img:'kofta-tomato'},
+  {n:'كفتة بالراشي',en:'Kofta with Tahini',p:9000,img:'kofta-tahini'},
+  {n:'طبق رز صغير',p:2500,img:'rice'},
+  {n:'صينية رز كبير',p:5000,img:'rice'},
+  {n:'ربع دجاج مع رز',p:6000,img:'quarter-chicken-yellow-rice'}
+ ]},
+ {id:'grills',name:'المشويات',items:[
+  {n:'نفر كباب لحم',en:'Meat Kebab Portion',p:15000,img:'meat-kebab'},
+  {n:'نصف نفر كباب لحم',en:'Half Portion Meat Kebab',p:7500,img:'meat-kebab-half'},
+  {n:'نفر كباب دجاج',en:'Chicken Kebab Portion',p:12000,img:'chicken-kebab'},
+  {n:'نصف نفر كباب دجاج',en:'Half Portion Chicken Kebab',p:6000,img:'chicken-kebab-half'},
+  {n:'نفر طاووق دجاج',en:'Tawooq Chicken Portion',p:12000,img:'tawooq'},
+  {n:'نصف نفر طاووق دجاج',en:'Half Portion Tawooq Chicken',p:6000,img:'tawooq-half'},
+  {n:'نصف دجاج بالعظم على الفحم',en:'Half a Chicken with Bones Grilled over Charcoal',p:9000,img:'half-chicken-bone'},
+  {n:'نصف دجاج مسحب على الفحم',en:'Half a Deboned Chicken Grilled over Charcoal',p:9000,img:'half-chicken-boneless'},
+  {n:'دجاج مشوي بدون رز',en:'Grilled Chicken without Rice',p:16000,img:'grilled-chicken'},
+  {n:'نفر تكة دجاج',en:'Tikka Chicken Portion',p:12000,img:'tikka'},
+  {n:'نصف نفر تكة دجاج',en:'Half Portion Tikka Chicken',p:6000,img:'tikka-half'},
+  {n:'صينية مشاوي مشكل',en:'Mixed Grill Platter',p:32000,img:'mixed-grill'},
+  {n:'عرايس لحم',en:'Meat Arayes',p:8000,img:'arayes'},
+  {n:'دجاج على الفحم بالعظم',en:'Charcoal Grilled Chicken on the Bone',p:18000,img:'charcoal-chicken-bone'},
+  {n:'دجاج مسحب على الفحم',en:'Charcoal Grilled Boneless Chicken',p:18000,img:'charcoal-chicken-boneless'},
+  {n:'نصف دجاج مشوي بدون رز',p:8000,img:'half-grilled-chicken'}
+ ]}
 ].filter(c=>c.items.length); // الأقسام الفارغة ما تنعرض
 
 const $=id=>document.getElementById(id);
