@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم منيو الوردة</title>
+<link rel="icon" href="../img/logo-navy.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<noscript>لازم الجافاسكربت يكون شغال حتى تفتح اللوحة.</noscript>
+
+<main id="gate" hidden>
+  <form id="gateForm">
+    <img src="../img/logo-navy.png" alt="الوردة" height="44">
+    <h1 id="gateTitle"></h1>
+    <p id="gateHint" class="mute"></p>
+    <label id="codeRow">رمز التفعيل<input id="code" autocomplete="off" autocapitalize="characters" dir="ltr"></label>
+    <input type="text" name="username" value="alwarda" autocomplete="username" hidden>
+    <label>كلمة السر<input id="pass" type="password" dir="ltr" required></label>
+    <label id="pass2Row">كلمة السر مرة ثانية<input id="pass2" type="password" autocomplete="new-password" dir="ltr"></label>
+    <p id="gateErr" class="err" role="alert"></p>
+    <button class="main" id="gateGo"></button>
+    <button class="link" type="button" id="gateSwap"></button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <img src="../img/logo-light.png" alt="الوردة" height="26">
+    <a class="hbtn" id="view" href="../" target="_blank" rel="noopener">شوف المنيو</a>
+    <button class="hbtn" id="more" type="button">خيارات</button>
+  </header>
+  <div class="bar">
+    <input id="q" type="search" placeholder="دور على أكلة" aria-label="دور على أكلة">
+    <div id="tabs" role="toolbar" aria-label="الأقسام"></div>
+  </div>
+  <main id="list"></main>
+  <button class="main" id="add" type="button">+ إضافة أكلة</button>
+</div>
+
+<dialog id="dish" aria-labelledby="dishTitle">
+  <form id="dishForm">
+    <div class="top"><h2 id="dishTitle"></h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+    <div class="photo"><img id="dishImg" alt=""><button class="soft" type="button" id="pick">اختار صورة</button><input id="file" type="file" accept="image/*" hidden></div>
+    <label>اسم الأكلة<input id="n" maxlength="80" required></label>
+    <label>السعر بالدينار<input id="p" inputmode="numeric" autocomplete="off" required><small id="pShow" class="mute"></small></label>
+    <label>الاسم بالانكليزي (اختياري)<input id="en" maxlength="100" dir="ltr"></label>
+    <label>وصف قصير (اختياري)<textarea id="d" maxlength="300" rows="2"></textarea></label>
+    <label>القسم<select id="sec"></select></label>
+    <label class="switch"><span>ظاهرة للزبون</span><input id="show" type="checkbox" role="switch"></label>
+    <div class="two" id="orderRow"><button class="soft" type="button" id="up">قدمها بالترتيب</button><button class="soft" type="button" id="down">أخرها بالترتيب</button></div>
+    <p id="dishErr" class="err" role="alert"></p>
+    <button class="main" id="dishSave">حفظ</button>
+    <button class="danger" type="button" id="del">حذف الأكلة</button>
+  </form>
+</dialog>
+
+<dialog id="crop" aria-labelledby="cropTitle">
+  <div class="top"><h2 id="cropTitle">رتب الصورة</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+  <p class="mute">حرك الصورة وكبرها لحد ما يصير الصحن بنص الدائرة.</p>
+  <canvas id="cv" width="560" height="560"></canvas>
+  <label>التكبير<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+  <label class="switch"><span>قص دائري</span><input id="round" type="checkbox" role="switch" checked></label>
+  <p id="cropErr" class="err" role="alert"></p>
+  <button class="main" type="button" id="cropGo">استخدم الصورة</button>
+</dialog>
+
+<dialog id="opts" aria-labelledby="optsTitle">
+  <div class="top"><h2 id="optsTitle">خيارات</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+  <button class="row" type="button" data-open="secs">الأقسام<small>إضافة قسم، تغيير الاسم والترتيب</small></button>
+  <button class="row" type="button" data-open="hist">النسخ القديمة<small>رجع المنيو مثل ما كان قبل</small></button>
+  <button class="row" type="button" data-open="pw">تغيير كلمة السر<small>يطلع كل الأجهزة الثانية</small></button>
+  <button class="row" type="button" id="logout">تسجيل خروج</button>
+</dialog>
+
+<dialog id="secs" aria-labelledby="secsTitle">
+  <div class="top"><h2 id="secsTitle">الأقسام</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+  <p class="mute">القسم الفارغ ما يظهر للزبون. الحذف بس للقسم الفارغ.</p>
+  <div id="secList"></div>
+  <form id="secForm" class="inline"><input id="secNew" maxlength="40" placeholder="اسم قسم جديد" aria-label="اسم قسم جديد" required><button class="soft">إضافة</button></form>
+  <p id="secErr" class="err" role="alert"></p>
+  <button class="main" type="button" id="secSave">حفظ الأقسام</button>
+</dialog>
+
+<dialog id="hist" aria-labelledby="histTitle">
+  <div class="top"><h2 id="histTitle">النسخ القديمة</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+  <p class="mute">كل حفظ ينخزن هنا. الترجيع نفسه تكدر تتراجع عنه.</p>
+  <div id="histList"></div>
+</dialog>
+
+<dialog id="pw" aria-labelledby="pwTitle">
+  <form id="pwForm">
+    <div class="top"><h2 id="pwTitle">تغيير كلمة السر</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
+    <label>كلمة السر الحالية<input id="old" type="password" autocomplete="current-password" dir="ltr" required></label>
+    <label>كلمة السر الجديدة<input id="new1" type="password" autocomplete="new-password" dir="ltr" required></label>
+    <label>الجديدة مرة ثانية<input id="new2" type="password" autocomplete="new-password" dir="ltr" required></label>
+    <p id="pwErr" class="err" role="alert"></p>
+    <button class="main">حفظ</button>
+  </form>
+</dialog>
+
+<div id="toast" role="status"><span></span><button type="button" hidden>تراجع</button></div>
+<script src="admin.js" type="module"></script>
+</body>
+</html>

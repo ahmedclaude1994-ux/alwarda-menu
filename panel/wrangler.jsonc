@@ -1,0 +1,9 @@
+{
+  "name": "alwarda-menu",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // الصور والصفحة ملفات ثابتة (مجانية وبدون حد)، والـ worker يشتغل بس للي مو ملف
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // الـ id ينحط بعد: wrangler d1 create alwarda-menu (بحساب المطعم)
+  "d1_databases": [{ "binding": "DB", "database_name": "alwarda-menu", "database_id": "REPLACE_WITH_RESTAURANT_DB_ID", "migrations_dir": "migrations" }]
+}
