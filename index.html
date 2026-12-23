@@ -116,14 +116,22 @@ section.full h2::after{content:'';display:block;width:56px;height:16px;margin-to
 .seg div{border:1px solid var(--line);background:var(--bg2);border-radius:14px;min-height:52px;padding:6px;text-align:center}
 .panel .price{color:var(--navy);margin:6px 0 4px}
 .seg div small{display:block;color:var(--mute);font-size:12px}
-footer{background:var(--navy);color:#c9d0ee;padding:28px 0;font-size:14px}
-footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{height:26px}
+footer{background:var(--navy);color:#c9d0ee;padding:36px 0;font-size:15px;scroll-margin-top:64px}
+footer img{height:26px;width:auto;display:block}
+footer h2{color:#fff;font-size:24px;font-weight:900;margin:24px 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+footer li{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+footer li b{display:block;color:#fff;font-size:18px}
+footer li span{display:block}
+footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow)}
+footer .tel{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:20px;padding:0 24px;border-radius:999px;background:var(--yellow);color:var(--navy);text-decoration:none;font-size:17px}
+footer .tel b{font-size:24px;font-weight:900}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo"><img src="img/logo-light.png" alt="الوردة" width="156" height="30"></div>
-  <nav><a href="#table">الطاولة</a><a href="#menu">المنيو الكامل</a></nav>
+  <nav><a href="#table">الطاولة</a><a href="#menu">المنيو الكامل</a><a href="#branches">فروعنا</a></nav>
 </div></header>
 
 <main id="table">
@@ -159,7 +167,16 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{
   </section>
 </main>
 
-<footer><div class="wrap"><img src="img/logo-light.png" alt="الوردة" width="135" height="26"><span>العنوان وأوقات الدوام ورقم التلفون تنضاف هنا</span></div></footer>
+<footer id="branches"><div class="wrap">
+  <img src="img/logo-light.png" alt="الوردة" width="135" height="26">
+  <h2>فروعنا</h2>
+  <ul>
+    <li><b>الكرادة خارج</b><span>بغداد، الكرادة خارج</span><a href="https://goo.gl/maps/JE1PHsnzfrkwXgQh7" target="_blank" rel="noopener" aria-label="موقع فرع الكرادة خارج على الخريطة">الموقع على الخريطة</a></li>
+    <li><b>الكرادة</b><span>تقاطع الشروق، مجاور بدالة العلوية</span><a href="https://goo.gl/maps/qCiDyHndFaXb8Uu77" target="_blank" rel="noopener" aria-label="موقع فرع الكرادة على الخريطة">الموقع على الخريطة</a></li>
+    <li><b>شارع فلسطين</b><span>تقاطع النخيل، مقابل وزارة النفط</span><a href="https://maps.app.goo.gl/QaYEfa9DNR7euwVw5" target="_blank" rel="noopener" aria-label="موقع فرع شارع فلسطين على الخريطة">الموقع على الخريطة</a></li>
+  </ul>
+  <a class="tel" href="tel:6044">اتصل بنا <b>6044</b></a>
+</div></footer>
 
 <div class="sheet" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dName">
   <div class="panel">
