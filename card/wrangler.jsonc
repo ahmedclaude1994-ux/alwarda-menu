@@ -1,0 +1,17 @@
+{
+  "name": "alwarda-card",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*", "/w/*", "/p/*"] },
+  // الـ id ينحط بعد: wrangler d1 create alwarda-card (بحساب المطعم)
+  "d1_databases": [{ "binding": "DB", "database_name": "alwarda-card", "database_id": "REPLACE_WITH_RESTAURANT_DB_ID", "migrations_dir": "migrations" }],
+  // كل دقيقة: إرسال الإشعارات المنتظرة
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "APPLE_TEAM": "",
+    "APPLE_PASS_TYPE": "",
+    "GOOGLE_ISSUER": ""
+  }
+  // إشعارات الآيفون: بعد wrangler mtls-certificate upload، شيل التعليق وحط الـ id
+  // ,"mtls_certificates": [{ "binding": "APPLE_MTLS", "certificate_id": "" }]
+}
