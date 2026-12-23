@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو الوردة</title>
-<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. مقبلات وسلطات وساندويش وغربي وشرقي ومشويات. Digital restaurant menu with a rotating table carousel.">
+<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. مقبلات وسلطات وساندويش ومشويات وغربي وشرقي. Digital restaurant menu with a rotating table carousel.">
 <style>
 @font-face{font-family:Warda;src:url(fonts/shamel-book.woff2) format('woff2');font-weight:100 500;font-display:swap}
 @font-face{font-family:Warda;src:url(fonts/shamel-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
@@ -242,6 +242,30 @@ const CATS=[
   {n:'صاج لحم',en:'Meat Grill',p:6000,img:'saj-meat'},
   {n:'صاج دجاج',p:5000,img:'saj-chicken'}
  ]},
+ {id:'grills',name:'المشويات',items:[
+  {n:'نفر كباب لحم',en:'Meat Kebab Portion',p:15000,img:'meat-kebab'},
+  {n:'نصف نفر كباب لحم',en:'Half Portion Meat Kebab',p:7500,img:'meat-kebab-half'},
+  {n:'نفر كباب دجاج',en:'Chicken Kebab Portion',p:12000,img:'chicken-kebab'},
+  {n:'نصف نفر كباب دجاج',en:'Half Portion Chicken Kebab',p:6000,img:'chicken-kebab-half'},
+  {n:'نفر طاووق دجاج',en:'Tawooq Chicken Portion',p:12000,img:'tawooq'},
+  {n:'نصف نفر طاووق دجاج',en:'Half Portion Tawooq Chicken',p:6000,img:'tawooq-half'},
+  {n:'نصف دجاج بالعظم على الفحم',en:'Half a Chicken with Bones Grilled over Charcoal',p:9000,img:'half-chicken-bone'},
+  {n:'نصف دجاج مسحب على الفحم',en:'Half a Deboned Chicken Grilled over Charcoal',p:9000,img:'half-chicken-boneless'},
+  {n:'دجاج مشوي بدون رز',en:'Grilled Chicken without Rice',p:16000,img:'grilled-chicken'},
+  {n:'نفر تكة دجاج',en:'Tikka Chicken Portion',p:12000,img:'tikka'},
+  {n:'نصف نفر تكة دجاج',en:'Half Portion Tikka Chicken',p:6000,img:'tikka-half'},
+  {n:'صينية مشاوي مشكل',en:'Mixed Grill Platter',p:32000,img:'mixed-grill'},
+  {n:'عرايس لحم',en:'Meat Arayes',p:8000,img:'arayes'},
+  {n:'دجاج على الفحم بالعظم',en:'Charcoal Grilled Chicken on the Bone',p:18000,img:'charcoal-chicken-bone'},
+  {n:'دجاج مسحب على الفحم',en:'Charcoal Grilled Boneless Chicken',p:18000,img:'charcoal-chicken-boneless'},
+  {n:'نصف دجاج مشوي بدون رز',p:8000,img:'half-grilled-chicken'},
+  {n:'شاورما لحم 1 كغم',en:'Beef Shawarma 1 kg',p:60000,img:'beef-shawarma-1kg'},
+  {n:'شاورما لحم نصف كغم',en:'Half a Kilogram of Beef Shawarma',p:30000,img:'beef-shawarma-half'},
+  {n:'شاورما لحم ربع كغم',en:'Quarter Kilogram Beef Shawarma',p:15000,img:'beef-shawarma-quarter'},
+  {n:'شاورما دجاج 1 كغم',en:'Chicken Shawarma 1 kg',p:50000,img:'chicken-shawarma-1kg'},
+  {n:'شاورما دجاج نصف كغم',en:'Half a Kilogram of Chicken Shawarma',p:26000,img:'chicken-shawarma-half'},
+  {n:'شاورما دجاج ربع كغم',en:'Quarter Kilogram Chicken Shawarma',p:13000,img:'chicken-shawarma-quarter'}
+ ]},
  {id:'western',name:'الغربي',items:[
   {n:'كاري دجاج',en:'Chicken Curry',p:12000,img:'chicken-curry'},
   {n:'شرائح دجاج بالليمون',en:'Lemon Chicken Slices',p:12000,img:'lemon-chicken'},
@@ -272,30 +296,6 @@ const CATS=[
   {n:'طبق رز صغير',p:2500,img:'rice'},
   {n:'صينية رز كبير',p:5000,img:'rice'},
   {n:'ربع دجاج مع رز',p:6000,img:'quarter-chicken-yellow-rice'}
- ]},
- {id:'grills',name:'المشويات',items:[
-  {n:'نفر كباب لحم',en:'Meat Kebab Portion',p:15000,img:'meat-kebab'},
-  {n:'نصف نفر كباب لحم',en:'Half Portion Meat Kebab',p:7500,img:'meat-kebab-half'},
-  {n:'نفر كباب دجاج',en:'Chicken Kebab Portion',p:12000,img:'chicken-kebab'},
-  {n:'نصف نفر كباب دجاج',en:'Half Portion Chicken Kebab',p:6000,img:'chicken-kebab-half'},
-  {n:'نفر طاووق دجاج',en:'Tawooq Chicken Portion',p:12000,img:'tawooq'},
-  {n:'نصف نفر طاووق دجاج',en:'Half Portion Tawooq Chicken',p:6000,img:'tawooq-half'},
-  {n:'نصف دجاج بالعظم على الفحم',en:'Half a Chicken with Bones Grilled over Charcoal',p:9000,img:'half-chicken-bone'},
-  {n:'نصف دجاج مسحب على الفحم',en:'Half a Deboned Chicken Grilled over Charcoal',p:9000,img:'half-chicken-boneless'},
-  {n:'دجاج مشوي بدون رز',en:'Grilled Chicken without Rice',p:16000,img:'grilled-chicken'},
-  {n:'نفر تكة دجاج',en:'Tikka Chicken Portion',p:12000,img:'tikka'},
-  {n:'نصف نفر تكة دجاج',en:'Half Portion Tikka Chicken',p:6000,img:'tikka-half'},
-  {n:'صينية مشاوي مشكل',en:'Mixed Grill Platter',p:32000,img:'mixed-grill'},
-  {n:'عرايس لحم',en:'Meat Arayes',p:8000,img:'arayes'},
-  {n:'دجاج على الفحم بالعظم',en:'Charcoal Grilled Chicken on the Bone',p:18000,img:'charcoal-chicken-bone'},
-  {n:'دجاج مسحب على الفحم',en:'Charcoal Grilled Boneless Chicken',p:18000,img:'charcoal-chicken-boneless'},
-  {n:'نصف دجاج مشوي بدون رز',p:8000,img:'half-grilled-chicken'},
-  {n:'شاورما لحم 1 كغم',en:'Beef Shawarma 1 kg',p:60000,img:'beef-shawarma-1kg'},
-  {n:'شاورما لحم نصف كغم',en:'Half a Kilogram of Beef Shawarma',p:30000,img:'beef-shawarma-half'},
-  {n:'شاورما لحم ربع كغم',en:'Quarter Kilogram Beef Shawarma',p:15000,img:'beef-shawarma-quarter'},
-  {n:'شاورما دجاج 1 كغم',en:'Chicken Shawarma 1 kg',p:50000,img:'chicken-shawarma-1kg'},
-  {n:'شاورما دجاج نصف كغم',en:'Half a Kilogram of Chicken Shawarma',p:26000,img:'chicken-shawarma-half'},
-  {n:'شاورما دجاج ربع كغم',en:'Quarter Kilogram Chicken Shawarma',p:13000,img:'chicken-shawarma-quarter'}
  ]}
 ].filter(c=>c.items.length); // الأقسام الفارغة ما تنعرض
 
