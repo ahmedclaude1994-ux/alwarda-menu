@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو الوردة</title>
-<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر وسلة طلب. نسخة أولى بأكلات تجريبية وألوان مؤقتة. Digital restaurant menu with a rotating table carousel.">
+<meta name="claude:search" content="منيو الكتروني لمطعم الوردة: طاولة خشب دائرية تدور بالسحب وتجيب كل أكلة للنص، مع تفاصيل المكونات والحساسية والحجم والسعر. نسخة أولى بأكلات تجريبية وألوان مؤقتة. Digital restaurant menu with a rotating table carousel.">
 <style>
 @font-face{font-family:Warda;src:url(fonts/shamel-book.woff2) format('woff2');font-weight:100 500;font-display:swap}
 @font-face{font-family:Warda;src:url(fonts/shamel-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
@@ -31,9 +31,7 @@ header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 nav{margin-inline-start:auto;display:flex;gap:4px}
 nav a{color:#c9d0ee;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
 nav a:hover{color:#fff}
-.cartbtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;height:42px;padding:0 18px;font-weight:900;display:flex;gap:8px;align-items:center}
-.cartbtn b{background:var(--navy);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
-@media(max-width:640px){nav{display:none}.cartbtn{margin-inline-start:auto}}
+@media(max-width:640px){nav{display:none}}
 
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
 .tabs button{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:15px}
@@ -58,7 +56,6 @@ nav a:hover{color:#fff}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .price{font-size:28px;font-weight:700}
 .price small{font-size:14px;color:var(--mute);font-weight:400}
-.add{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;height:48px;padding:0 22px;font-weight:900;font-size:17px}
 .ghost{background:transparent;border:1px solid var(--line);border-radius:999px;height:48px;padding:0 18px}
 .arrows{display:flex;gap:8px;margin-top:20px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:20px}
@@ -116,25 +113,9 @@ section.full h2::after{content:'';display:block;width:56px;height:16px;margin-to
 .panel h2{margin:6px 0 4px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .panel h4{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
-.seg button{border:1px solid var(--line);background:var(--bg2);border-radius:14px;min-height:52px;padding:6px}
-.seg button small{display:block;color:var(--mute);font-size:12px}
-.seg button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.extras{display:flex;flex-wrap:wrap;gap:8px}
-.extras button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 14px}
-.extras button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.qty{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px}
-.qty button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);font-size:20px}
-.qty span{min-width:24px;text-align:center;font-weight:700}
-.foot{position:sticky;bottom:-20px;background:#fff;padding:16px 0 4px;margin-top:18px;display:flex;gap:10px}
-.foot .add{flex:1}
-.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.line .th{width:52px;height:52px;flex:none}
-.line div{flex:1}
-.line small{color:var(--mute);display:block}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:14px}
-.empty{color:var(--mute);text-align:center;padding:30px 0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.show{opacity:1}
+.seg div{border:1px solid var(--line);background:var(--bg2);border-radius:14px;min-height:52px;padding:6px;text-align:center}
+.panel .price{color:var(--navy);margin:6px 0 4px}
+.seg div small{display:block;color:var(--mute);font-size:12px}
 footer{background:var(--navy);color:#c9d0ee;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{height:26px}
 </style>
@@ -143,7 +124,6 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{
 <header><div class="wrap">
   <div class="logo"><img src="img/logo-light.png" alt="الوردة" width="156" height="30"></div>
   <nav><a href="#table">الطاولة</a><a href="#menu">المنيو الكامل</a></nav>
-  <button class="cartbtn" id="cartBtn" type="button">الطلب <b id="cartCount">0</b></button>
 </div></header>
 
 <main id="table">
@@ -158,7 +138,6 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{
       <div class="chips" id="ings"></div>
       <div class="row">
         <div class="price" id="price"></div>
-        <button class="add" id="quickAdd" type="button">أضف للطلب</button>
         <button class="ghost" id="details" type="button">التفاصيل</button>
       </div>
       <div class="arrows">
@@ -187,28 +166,14 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{
     <div class="top"><span class="count" id="dCat"></span><button class="x" type="button" data-close aria-label="سد">×</button></div>
     <div class="big" id="dImg"></div>
     <h2 id="dName"></h2><div class="en" id="dEn"></div>
+    <div class="price" id="dPrice"></div>
     <p class="note" id="dDesc"></p>
     <div id="dIngsWrap"><h4>المكونات</h4><div class="chips" id="dIngs"></div></div>
     <div id="dAllWrap"><h4>مسببات الحساسية</h4><div class="chips" id="dAll"></div></div>
     <div id="dSizesWrap"><h4>الحجم</h4><div class="seg" id="dSizes"></div></div>
-    <div id="dExtrasWrap"><h4>إضافات</h4><div class="extras" id="dExtras"></div></div>
-    <div class="foot">
-      <div class="qty"><button type="button" id="qMinus" aria-label="نقّص">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="زيد">+</button></div>
-      <button class="add" type="button" id="dAdd"></button>
-    </div>
+    <div id="dExtrasWrap"><h4>إضافات</h4><div class="chips" id="dExtras"></div></div>
   </div>
 </div>
-
-<div class="sheet" id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle">
-  <div class="panel">
-    <div class="top"><h2 id="cTitle" style="margin:0">طلبك</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
-    <div id="cLines"></div>
-    <div class="total"><span>المجموع</span><span id="cTotal"></span></div>
-    <div class="foot"><button class="add" type="button" id="send">إرسال الطلب</button></div>
-    <p class="note" style="margin-top:8px">طريقة الإرسال (واتساب، للكاشير، أو للطاولة) نحددها بعدين.</p>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
 
 <script>
 {
@@ -240,6 +205,7 @@ const CATS=[
 ].filter(c=>c.items.length); // الأقسام الفارغة ما تنعرض
 
 const $=id=>document.getElementById(id);
+const priceHtml=v=>v.toLocaleString('en-US')+' <small>د.ع</small>';
 const fmt=v=>v.toLocaleString('en-US')+' د.ع';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art=it=>`<img src="img/${esc(it.img)}.webp" alt="" loading="lazy" draggable="false">`;
@@ -247,7 +213,7 @@ const chips=a=>(a||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 const sizesOf=it=>it.sizes||[];
 const exOf=it=>it.extras||[];
 
-let cat=0,pos=0,drag=0,cart=[];
+let cat=0,pos=0,drag=0;
 const S=38; // زاوية بين أكلة وأكلة على الطاولة
 const items=()=>CATS[cat].items;
 const n=()=>items().length;
@@ -276,13 +242,13 @@ function apply(){
     d.classList.toggle('on',Math.abs(off)<.5);
   });
   const info=$('info');
-  if(!k){$('count').textContent=CATS[cat].name;$('name').textContent='قريباً';$('nameEn').textContent='';$('desc').textContent='أكلات هذا القسم راح تنضاف من الملف.';$('ings').innerHTML='';$('price').textContent='';info.classList.add('empty-cat');$('quickAdd').hidden=$('details').hidden=true;return}
-  $('quickAdd').hidden=$('details').hidden=false;
+  if(!k){$('count').textContent=CATS[cat].name;$('name').textContent='قريباً';$('nameEn').textContent='';$('desc').textContent='أكلات هذا القسم راح تنضاف من الملف.';$('ings').innerHTML='';$('price').textContent='';info.classList.add('empty-cat');$('details').hidden=true;return}
+  $('details').hidden=false;
   const it=items()[idx()];
   $('count').innerHTML=`<b>${String(idx()+1).padStart(2,'0')}</b> / ${String(k).padStart(2,'0')} · ${esc(CATS[cat].name)}`;
   $('name').textContent=it.n;$('nameEn').textContent=it.en||'';$('desc').textContent=it.d||'';
   $('ings').innerHTML=chips(it.ing);
-  $('price').innerHTML=it.p.toLocaleString('en-US')+' <small>د.ع</small>';
+  $('price').innerHTML=priceHtml(it.p);
 }
 function go(dir){
   const k=n();if(!k)return;
@@ -307,7 +273,6 @@ $('prev').addEventListener('click',()=>go(-1));
 addEventListener('keydown',e=>{if(document.querySelector('.sheet.open'))return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.i;buildTabs();buildTable()});
 $('details').addEventListener('click',()=>openDetail(cat,idx()));
-$('quickAdd').addEventListener('click',()=>addToCart(cat,idx(),-1,[],1));
 
 /* المنيو الكامل */
 $('full').innerHTML=CATS.map((c,ci)=>`<div class="cat"><h3>${esc(c.name)}</h3>${c.items.length?`<div class="grid">${c.items.map((it,i)=>
@@ -315,53 +280,26 @@ $('full').innerHTML=CATS.map((c,ci)=>`<div class="cat"><h3>${esc(c.name)}</h3>${
 $('full').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openDetail(+b.dataset.c,+b.dataset.i)});
 
 /* التفاصيل */
-let D={};
 function openDetail(c,i){
-  const it=CATS[c].items[i];const sz=sizesOf(it);D={c,i,size:sz.length?0:-1,ex:[],q:1};
+  const it=CATS[c].items[i];const sz=sizesOf(it);
   $('dCat').textContent=CATS[c].name;$('dImg').innerHTML=art(it);
-  $('dName').textContent=it.n;$('dEn').textContent=it.en||'';$('dDesc').textContent=it.d||'';
+  $('dName').textContent=it.n;$('dEn').textContent=it.en||'';$('dDesc').textContent=it.d||'';$('dPrice').innerHTML=priceHtml(it.p);
   $('dIngsWrap').hidden=!(it.ing||[]).length;$('dIngs').innerHTML=chips(it.ing);
   $('dAllWrap').hidden=!(it.al||[]).length;$('dAll').innerHTML=chips(it.al);
   $('dSizesWrap').hidden=!sz.length;
-  $('dSizes').innerHTML=sz.map(([nm,p],k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}">${esc(nm)}<small>${p?'+ '+fmt(p):fmt(it.p)}</small></button>`).join('');
+  $('dSizes').innerHTML=sz.map(([nm,p])=>`<div>${esc(nm)}<small>${fmt(it.p+p)}</small></div>`).join('');
   $('dExtrasWrap').hidden=!exOf(it).length;
-  $('dExtras').innerHTML=exOf(it).map(([nm,p],k)=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(nm)} +${fmt(p)}</button>`).join('');
-  dPrice();open('dSheet');
+  $('dExtras').innerHTML=chips(exOf(it).map(([nm,p])=>`${nm} +${fmt(p)}`));
+  open('dSheet');
 }
-function unitOf(it,size,ex){return it.p+(size>=0?sizesOf(it)[size][1]:0)+ex.reduce((s,k)=>s+exOf(it)[k][1],0)}
-function dPrice(){const it=CATS[D.c].items[D.i];$('qVal').textContent=D.q;$('dAdd').textContent='أضف للطلب · '+fmt(unitOf(it,D.size,D.ex)*D.q)}
-$('dSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.size=+b.dataset.k;[...$('dSizes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));dPrice()});
-$('dExtras').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,on=D.ex.includes(k);D.ex=on?D.ex.filter(x=>x!==k):[...D.ex,k];b.setAttribute('aria-pressed',!on);dPrice()});
-$('qMinus').addEventListener('click',()=>{D.q=Math.max(1,D.q-1);dPrice()});
-$('qPlus').addEventListener('click',()=>{D.q++;dPrice()});
-$('dAdd').addEventListener('click',()=>{addToCart(D.c,D.i,D.size,D.ex,D.q);close('dSheet')});
-
-/* السلة */
-function addToCart(c,i,size,ex,q){
-  const it=CATS[c].items[i];if(size<0&&sizesOf(it).length)size=0;
-  const u=unitOf(it,size,ex);
-  const label=[size>=0?sizesOf(it)[size][0]:'',...ex.map(k=>exOf(it)[k][0])].filter(Boolean).join('، ');
-  const key=c+'-'+i+'-'+size+'-'+ex.join('.');const f=cart.find(x=>x.key===key);
-  if(f)f.q+=q;else cart.push({key,c,i,n:it.n,label,u,q});
-  renderCart();toast('انضاف '+it.n);
-}
-function renderCart(){
-  $('cartCount').textContent=cart.reduce((s,x)=>s+x.q,0);
-  $('cLines').innerHTML=cart.length?cart.map((x,k)=>`<div class="line"><div class="th">${art(CATS[x.c].items[x.i])}</div><div><b>${esc(x.n)}</b><small>${x.label?esc(x.label)+' · ':''}${fmt(x.u)}</small></div><div class="qty" style="flex:none"><button type="button" data-k="${k}" data-d="-1" aria-label="نقّص">−</button><span>${x.q}</span><button type="button" data-k="${k}" data-d="1" aria-label="زيد">+</button></div></div>`).join(''):'<p class="empty">بعد ما ضفت شي</p>';
-  $('cTotal').textContent=fmt(cart.reduce((s,x)=>s+x.u*x.q,0));
-}
-$('cLines').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);renderCart()});
-$('cartBtn').addEventListener('click',()=>{renderCart();open('cSheet')});
-$('send').addEventListener('click',()=>toast(cart.length?'هنا يوصل الطلب، نحدد الطريقة بعدين':'السلة فارغة'));
 
 let last=null;
 function open(id){last=document.activeElement;$(id).classList.add('open');$(id).querySelector('.x').focus()}
 function close(id){$(id).classList.remove('open');last?.focus?.()}
 document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))close(s.id)})});
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>close(s.id))});
-let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),1600)}
 
-buildTabs();buildTable();renderCart();
+buildTabs();buildTable();
 let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(apply,150)});
 }
 </script>
